@@ -51,6 +51,14 @@ app.post("/channel", async (req, res) => {
 
         // 現在のチャンネル情報を取得
         const current = await fetch(url, { headers });
+        console.log("Discord API Status:", current.status);
+
+        console.log(
+            "Discord API Headers:",
+            JSON.stringify(
+                Object.fromEntries(current.headers.entries())
+            )
+        );
 
         if (!current.ok) {
             return res.status(current.status).send(
@@ -59,6 +67,14 @@ app.post("/channel", async (req, res) => {
         }
 
         const channel = await current.json();
+        console.log("Discord PATCH Status:", response.status);
+
+        console.log(
+            "Discord PATCH Headers:",
+            JSON.stringify(
+                Object.fromEntries(response.headers.entries())
+            )
+        );
         const payload = {};
 
         // 変更がある項目のみ更新
